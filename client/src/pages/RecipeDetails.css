@@ -1,0 +1,24 @@
+/* src/pages/RecipeDetails.css */
+.recipe-details {
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+  font-family: sans-serif;
+}
+
+.recipe-details h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.details-img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.recipe-details ul,
+.recipe-details ol {
+  margin-left: 1.5rem;
+  line-height: 1.6;
+}
