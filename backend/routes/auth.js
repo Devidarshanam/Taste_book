@@ -10,11 +10,18 @@ const JWT_SECRET = process.env.JWT_SECRET;
 // Register route
 router.post('/register', async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { username, password, role, adminSecret } = req.body;
     console.log('Registering user:', username);
 
     const existingUser = await User.findOne({ username });
     if (existingUser) return res.status(400).json({ message: 'Username already exists' });
+
+    // Check admin secret if role is admin
+    if (role === 'admin') {
+      if (adminSecret !== process.env.ADMIN_SECRET) {
+        return res.status(401).json({ message: 'Invalid admin secret' });
+      }
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new User({ username, password: hashedPassword, role: role || 'user' });

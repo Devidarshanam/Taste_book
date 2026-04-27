@@ -8,18 +8,21 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const role = localStorage.getItem('role');
     const username = localStorage.getItem('username');
-    if (role && username) setUser({ role, username });
+    const token = localStorage.getItem('token');
+    if (role && username && token) setUser({ role, username, token });
   }, []);
 
-  const login = (username, role) => {
+  const login = (username, role, token) => {
     localStorage.setItem('username', username);
     localStorage.setItem('role', role);
-    setUser({ username, role });
+    localStorage.setItem('token', token);
+    setUser({ username, role, token });
   };
 
   const logout = () => {
     localStorage.removeItem('username');
     localStorage.removeItem('role');
+    localStorage.removeItem('token');
     setUser(null);
   };
 
